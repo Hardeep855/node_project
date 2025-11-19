@@ -2,10 +2,15 @@ const express = require('express');
 const router = express.Router();
 
 
+//Create a middleware that logs a message
+router.use((req, res, next)=>{
+    console.log(`Request URL:  ${req.url} -  Time:  ${new Date()}`);
+    next();
+});
+
 router.get('/', (req, res)=>{
     res.send("Hello, World");
 });
-
 
 //This uses a request parameter.  req.param is used to access
 router.get('/users/:userId', (req, res)=>{
