@@ -1,7 +1,8 @@
 const express = require('express');
 const router = express.Router();
 const path = require('path');
-const { readData } = path.join(__dirname, '..', 'utils', 'files');
+const { readData } = require('../utils/files.js');
+
 
 router.get('/home', (req, res)=>{
     res.render('home');

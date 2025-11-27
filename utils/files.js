@@ -1,7 +1,7 @@
 const fs = require('fs').promises;
 const path = require('path');
-const filePath = path.join(__dirname, '.', 'database.json');
-console.log(filePath);
+const filePath = './database.json';
+
 
 async function readData() {
     try {
