@@ -1,6 +1,6 @@
 const express = require('express');
 const app = express();
-const router = require('./routes/pages.js');
+const pagesRoute = require('./routes/pages.js');
 const userRoute = require('./routes/users.js');
 const ejs = require('ejs');
 const rateLimit = require('express-rate-limit');
@@ -19,7 +19,7 @@ const limiter = rateLimit({
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(limiter);
-app.use(router);
+app.use(pagesRoute);
 app.use(userRoute);
 app.use(express.static('public'));
 
