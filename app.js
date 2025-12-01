@@ -5,6 +5,9 @@ const userRoute = require('./routes/users.js');
 const ejs = require('ejs');
 const rateLimit = require('express-rate-limit');
 const port = 3000;
+require('dotenv').config();
+const mongoose = require('mongoose');
+const url = process.env.MONGODB_URI;
 
 app.set('view engine', 'ejs');
 app.set('views', './views');
@@ -24,6 +27,15 @@ app.use(userRoute);
 app.use(express.static('public'));
 
 
-app.listen(port, () =>{
+mongoose.connect(url)
+.then(() => {
+    console.log("Connected to MongoDB");
+
+    app.listen(port, () =>{
     console.log(`Server is running on http://localhost:${port}`)
+ });
+}).catch((error) => {
+    console.error("Error connecting to MongoDB:", error);
 });
+
+ 
