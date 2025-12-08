@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+<<<<<<< HEAD
 const path = require('path');
 const { readData } = require('../utils/files.js');
 
@@ -20,8 +21,17 @@ router.get('/api/v1/users', async (req, res) =>{
         res.status(500).send(`Internal Server Error: ${error}`);
         console.log(error);
     }
+=======
+
+router.get('/home' , (req, res)=>{
+   res.render('home');
+>>>>>>> bca806da5e82c013ad21c0333d4fcbcc1d7186b9
 });
 
 
 
+<<<<<<< HEAD
 module.exports = router;
+=======
+module.exports = router ;
+>>>>>>> bca806da5e82c013ad21c0333d4fcbcc1d7186b9

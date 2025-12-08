@@ -1,2 +1,6 @@
 node_modules/
+<<<<<<< HEAD
 .env
+=======
+.env
+>>>>>>> bca806da5e82c013ad21c0333d4fcbcc1d7186b9
